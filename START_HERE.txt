@@ -1,0 +1,39 @@
+NOIRÉ — LUXURY EXPERIENCE V5.0
+Next.js 15 / React 19 / Prisma ORM (SQLite local demo)
+
+WINDOWS QUICK START
+1. Extract the entire ZIP to a writable folder.
+2. Install Node.js 20+ if not already installed.
+3. Double-click Setup.bat (first run only).
+4. Double-click Start.bat. Your browser opens at http://localhost:3000.
+5. Demo admin login: username admin / password admin123.
+6. CHANGE the demo admin password immediately under Admin > Settings before publishing.
+
+ADMIN > PRODUCTS
+- Edit an existing product or add a new one.
+- Main image URL/photo = the PRIMARY picture.
+- Gallery photos = one authorized image URL per line, max 8, or upload photos individually.
+- Save product, then open its DETAILS page. Thumbnails and fullscreen gallery will appear where multiple photos exist.
+
+ADMIN > SETTINGS
+- Enter WhatsApp, InstaPay and wallet contact details, Instagram profile, and appropriate policies.
+- Edit story copy and gallery hero image, replace sample product photos with originals.
+- For ARVELL's small footer credit, set NEXT_PUBLIC_ARVELL_PORTFOLIO_URL in .env to a REAL HTTPS URL, or leave blank.
+
+UPGRADING FROM V4 WITH SAVED DATA
+- Back up prisma/dev.db BEFORE running setup on an existing folder.
+- Prisma Product.galleryImages was added; db push adds the column. Review schema warnings.
+- Never delete prisma/dev.db if you need to preserve customers/orders.
+- Details: RELEASE_NOTES_V5.md and README.md.
+
+VALIDATION
+npm run verify
+npm run typecheck
+npm run build
+Then test browsing, checkout, payments, and admin changes in a real browser.
+
+IMPORTANT
+Demo payments (InstaPay/wallet) are manual pending transfer verification.
+Shipping rates/ETA in seeded DB are placeholders. Obtain actual courier prices.
+Real product photography must be original/authorized; the sample catalog images are placeholders.
+SQLite/local uploads are for LOCAL demonstration, not ephemeral serverless production.

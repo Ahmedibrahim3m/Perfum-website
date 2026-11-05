@@ -1,0 +1,39 @@
+{
+  "name": "noire-perfume-store",
+  "version": "5.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "setup": "prisma generate && prisma db push && npm run db:seed",
+    "verify": "npm run verify:base && npm run verify:v5",
+    "test:pricing": "node scripts/test-pricing.mjs",
+    "verify:base": "node scripts/verify.mjs && node scripts/test-pricing.mjs && node scripts/verify-motion.mjs && node scripts/verify-whatsapp.mjs && node scripts/verify-gold-dust.mjs && node scripts/verify-light.mjs",
+    "verify:v5": "node scripts/verify-v5.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.0",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "prisma": "^6.3.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
+}
